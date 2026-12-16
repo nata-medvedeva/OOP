@@ -78,7 +78,9 @@ public class Div extends Expression {
             return new Number(((Number) l).getValue() / rv);
         }
 
-        if (r instanceof Number && ((Number) r).getValue() == 1) return l;
+        if (r instanceof Number && ((Number) r).getValue() == 1) {
+            return l;
+        }
 
         return new Div(l, r);
     }
