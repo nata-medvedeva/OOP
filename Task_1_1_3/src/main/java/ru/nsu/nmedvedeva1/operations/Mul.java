@@ -68,10 +68,18 @@ public class Mul extends Expression {
         if (l instanceof Number && r instanceof Number) {
             return new Number(((Number) l).getValue() * ((Number) r).getValue());
         }
-        if (l instanceof Number && ((Number) l).getValue() == 0) return new Number(0);
-        if (r instanceof Number && ((Number) r).getValue() == 0) return new Number(0);
-        if (l instanceof Number && ((Number) l).getValue() == 1) return r;
-        if (r instanceof Number && ((Number) r).getValue() == 1) return l;
+        if (l instanceof Number && ((Number) l).getValue() == 0) {
+            return new Number(0);
+        }
+        if (r instanceof Number && ((Number) r).getValue() == 0) {
+            return new Number(0);
+        }
+        if (l instanceof Number && ((Number) l).getValue() == 1) {
+            return r;
+        }
+        if (r instanceof Number && ((Number) r).getValue() == 1) {
+            return l;
+        }
 
         return new Mul(l, r);
     }

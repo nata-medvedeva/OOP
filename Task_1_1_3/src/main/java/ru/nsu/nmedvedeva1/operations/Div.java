@@ -72,7 +72,9 @@ public class Div extends Expression {
 
         if (l instanceof Number && r instanceof Number) {
             int rv = ((Number) r).getValue();
-            if (rv == 0) throw new ArithmeticException("Division by zero");
+            if (rv == 0) {
+                throw new ArithmeticException("Division by zero");
+            }
             return new Number(((Number) l).getValue() / rv);
         }
 

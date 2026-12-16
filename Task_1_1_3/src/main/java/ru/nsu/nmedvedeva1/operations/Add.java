@@ -68,8 +68,12 @@ public class Add extends Expression {
         if (l instanceof Number && r instanceof Number) {
             return new Number(((Number) l).getValue() + ((Number) r).getValue());
         }
-        if (l instanceof Number && ((Number) l).getValue() == 0) return r;
-        if (r instanceof Number && ((Number) r).getValue() == 0) return l;
+        if (l instanceof Number && ((Number) l).getValue() == 0) {
+            return r;
+        }
+        if (r instanceof Number && ((Number) r).getValue() == 0) {
+            return l;
+        }
 
         return new Add(l, r);
     }
