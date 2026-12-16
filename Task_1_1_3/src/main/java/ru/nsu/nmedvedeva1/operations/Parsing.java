@@ -6,6 +6,8 @@ package ru.nsu.nmedvedeva1.operations;
 public class Parsing {
     /**
      * Разбирает строку в выражении по символам, рекурсивно, по частям.
+     * Допускает строку без внешних скобок:
+     * если вся строка не обёрнута во внешние скобки, они добавляются автоматически.
      *
      * @param string строка вида в кавычках
      * @return объект Expression выражение
@@ -13,22 +15,46 @@ public class Parsing {
     public static Expression toParse(String string) {
         String str = hasWhitespace(string);
 
-        if (Character.isDigit(str.charAt(0))) {
+        if (!str.isEmpty() && Character.isDigit(str.charAt(0))) {
             int i = 0;
             while (i < str.length() && Character.isDigit(str.charAt(i))) {
                 i++;
             }
-            int value = Integer.parseInt(str.substring(0, i));
-            return new Number(value);
+            if (i == str.length()) {
+                return new Number(Integer.parseInt(str));
+            }
         }
 
-        if (Character.isLetter(str.charAt(0))) {
+        if (!str.isEmpty() && Character.isLetter(str.charAt(0))) {
             int i = 0;
             while (i < str.length() && Character.isLetter(str.charAt(i))) {
                 i++;
             }
-            String name = str.substring(0, i);
-            return new Variable(name);
+            if (i == str.length()) {
+                return new Variable(str);
+            }
+        }
+
+        boolean wrapped = false;
+        if (str.length() >= 2 && str.charAt(0) == '(' && str.charAt(str.length() - 1) == ')') {
+            int depth = 0;
+            for (int i = 0; i < str.length(); i++) {
+                if (str.charAt(i) == '(') {
+                    depth++;
+                } else if (str.charAt(i) == ')') {
+                    depth--;
+                    if (depth == 0 && i < str.length() - 1) {
+                        break;
+                    }
+                    if (depth == 0 && i == str.length() - 1) {
+                        wrapped = true;
+                    }
+                }
+            }
+        }
+
+        if (!wrapped) {
+            str = '(' + str + ')';
         }
 
         if (str.charAt(0) == '(') {

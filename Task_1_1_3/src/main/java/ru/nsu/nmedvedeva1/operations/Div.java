@@ -57,4 +57,27 @@ public class Div extends Expression {
         }
         throw new ArithmeticException("Division by zero");
     }
+
+    /**
+     * Упрощает частное: рекурсивно упрощает операнды, сворачивает константы,
+     * заменяет деление на 1 - на делимое.
+     *
+     * @return новое упрощённое выражение
+     * @throws ArithmeticException если знаменатель = 0
+     */
+    @Override
+    public Expression simplify() {
+        Expression l = left.simplify();
+        Expression r = right.simplify();
+
+        if (l instanceof Number && r instanceof Number) {
+            int rv = ((Number) r).getValue();
+            if (rv == 0) throw new ArithmeticException("Division by zero");
+            return new Number(((Number) l).getValue() / rv);
+        }
+
+        if (r instanceof Number && ((Number) r).getValue() == 1) return l;
+
+        return new Div(l, r);
+    }
 }

@@ -18,6 +18,16 @@ public class Variable extends Expression {
     }
 
     /**
+     * Переменная уже упрощена.
+     *
+     * @return this
+     */
+    @Override
+    public Expression simplify() {
+        return this;
+    }
+
+    /**
      * Возвращает имя переменной.
      *
      * @return строка с именем переменной

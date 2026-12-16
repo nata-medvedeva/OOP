@@ -13,6 +13,13 @@ public abstract class Expression {
     public abstract String print();
 
     /**
+     * Возвращает новое упрощённое выражение, не изменяя исходное.
+     *
+     * @return новое упрощённое выражение
+     */
+    public abstract Expression simplify();
+
+    /**
      * Символьное дифференцирование по заданной переменной.
      *
      * @param name имя переменной

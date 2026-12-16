@@ -18,6 +18,25 @@ public class Number extends Expression {
     }
 
     /**
+     * Геттер для получения числа.
+     *
+     * @return value
+     * */
+    public int getValue() {
+        return value;
+    }
+
+    /**
+     * Константа уже упрощена.
+     *
+     * @return this
+     */
+    @Override
+    public Expression simplify() {
+        return this;
+    }
+
+    /**
      * Возвращает строковое представление числа.
      *
      * @return строка в кавычках

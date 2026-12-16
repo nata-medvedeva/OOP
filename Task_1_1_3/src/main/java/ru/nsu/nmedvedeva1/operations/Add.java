@@ -53,4 +53,24 @@ public class Add extends Expression {
         int rightValue = right.eval(values);
         return leftValue + rightValue;
     }
+
+    /**
+     * Упрощает сумму: рекурсивно упрощает операнды, сворачивает константы,
+     * убирает прибавление нуля.
+     *
+     * @return новое упрощённое выражение
+     */
+    @Override
+    public Expression simplify() {
+        Expression l = left.simplify();
+        Expression r = right.simplify();
+
+        if (l instanceof Number && r instanceof Number) {
+            return new Number(((Number) l).getValue() + ((Number) r).getValue());
+        }
+        if (l instanceof Number && ((Number) l).getValue() == 0) return r;
+        if (r instanceof Number && ((Number) r).getValue() == 0) return l;
+
+        return new Add(l, r);
+    }
 }

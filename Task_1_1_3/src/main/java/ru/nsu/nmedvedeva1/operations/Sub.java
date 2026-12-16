@@ -53,4 +53,25 @@ public class Sub extends Expression {
         int rightValue = right.eval(values);
         return leftValue - rightValue;
     }
+
+    /**
+     * Упрощает разность: рекурсивно упрощает операнды, сворачивает константы,
+     * заменяет вычитание одинаковых подвыражений на 0.
+     *
+     * @return новое упрощённое выражение
+     */
+    @Override
+    public Expression simplify() {
+        Expression l = left.simplify();
+        Expression r = right.simplify();
+
+        if (l instanceof Number && r instanceof Number) {
+            return new Number(((Number) l).getValue() - ((Number) r).getValue());
+        }
+        if (l.print().equals(r.print())) {
+            return new Number(0);
+        }
+
+        return new Sub(l, r);
+    }
 }
